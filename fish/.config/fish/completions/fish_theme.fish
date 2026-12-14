@@ -1,0 +1,1 @@
+complete -c fish_theme -f -a 'arrows tide starship hydro pure'

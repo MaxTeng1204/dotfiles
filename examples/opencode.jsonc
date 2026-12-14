@@ -1,0 +1,602 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "model": "hai-openai/gpt-6.1-sol",
+  "agents": {
+    "title": {
+      "model": "hai-openai/gpt-6-luna"
+    },
+    "explore": {
+      "model": "hai-openai/gpt-6-luna"
+    },
+    "plan": {
+      "model": "hai-openai/gpt-6.1-sol"
+    }
+  },
+  "providers": {
+    "anthropic": {
+      "settings": {
+        "baseURL": "http://localhost:6655/anthropic/v1",
+        "apiKey": "{env:OPENAI_API_KEY}"
+      }
+    },
+    "hai-anthropic": {
+      "canonical": "anthropic",
+      "models": {
+        "claude-haiku-4-5": {
+          "limit": {
+            "context": 200000,
+            "input": 200000,
+            "output": 64000
+          },
+          "name": "Haiku 4.5"
+        },
+        "claude-opus-4-5": {
+          "limit": {
+            "context": 200000,
+            "input": 200000,
+            "output": 64000
+          },
+          "name": "Opus 4.5"
+        },
+        "claude-opus-4-6": {
+          "limit": {
+            "context": 200000,
+            "input": 200000,
+            "output": 128000
+          },
+          "name": "Opus 4.6"
+        },
+        "claude-opus-4-7": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 128000
+          },
+          "name": "Opus 4.7"
+        },
+        "claude-opus-4-8": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 128000
+          },
+          "name": "Opus 4.8"
+        },
+        "claude-sonnet-4-5": {
+          "limit": {
+            "context": 200000,
+            "input": 200000,
+            "output": 64000
+          },
+          "name": "Sonnet 4.5"
+        },
+        "claude-sonnet-4-6": {
+          "limit": {
+            "context": 200000,
+            "input": 200000,
+            "output": 128000
+          },
+          "name": "Sonnet 4.6"
+        },
+        "claude-sonnet-4-6[1m]": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 128000
+          },
+          "modelID": "claude-sonnet-4-6",
+          "name": "Sonnet 4.6 (1M context)"
+        },
+        "claude-haiku-5-5": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 128000
+          },
+          "name": "Haiku 5.5"
+        },
+        "claude-opus-5-5": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 128000
+          },
+          "name": "Opus 5.5"
+        },
+        "claude-sonnet-5-5": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 128000
+          },
+          "name": "Sonnet 5.5"
+        }
+      },
+      "name": "HAI Anthropic",
+      "settings": {
+        "apiKey": "{env:OPENAI_API_KEY}",
+        "baseURL": "http://localhost:6655/anthropic/v1"
+      }
+    },
+    "hai-google": {
+      "canonical": "google",
+      "models": {
+        "gemini-2.5-flash": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 65536
+          }
+        },
+        "gemini-2.5-flash-lite": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 65535
+          }
+        },
+        "gemini-2.5-pro": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 65536
+          }
+        },
+        "gemini-3.1-flash-lite": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 65536
+          }
+        },
+        "gemini-3.5-flash": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 65536
+          }
+        },
+        "gemini-3.8-flash": {
+          "limit": {
+            "context": 1000000,
+            "input": 1000000,
+            "output": 65536
+          }
+        },
+        "gemini-4-argon": {
+          "limit": {
+            "context": 1048576,
+            "input": 1048576,
+            "output": 65536
+          }
+        },
+        "gemini-4-carbon": {
+          "limit": {
+            "context": 1048576,
+            "input": 1048576,
+            "output": 65536
+          }
+        },
+        "gemini-4-hydrogen": {
+          "limit": {
+            "context": 1048576,
+            "input": 1048576,
+            "output": 65536
+          }
+        },
+        "gemini-4-neon": {
+          "limit": {
+            "context": 1048576,
+            "input": 1048576,
+            "output": 65536
+          }
+        }
+      },
+      "name": "HAI Gemini",
+      "settings": {
+        "apiKey": "{env:OPENAI_API_KEY}",
+        "baseURL": "http://localhost:6655/gemini/v1beta"
+      },
+      "package": "@opencode/ai/providers/google"
+    },
+    "hai-litellm": {
+      "models": {
+        "claude-haiku-4-5": {
+          "limit": {
+            "context": 200000,
+            "output": 64000
+          },
+          "name": "Haiku 4.5"
+        },
+        "claude-opus-4-5": {
+          "limit": {
+            "context": 200000,
+            "output": 64000
+          },
+          "name": "Opus 4.5"
+        },
+        "claude-opus-4-6": {
+          "limit": {
+            "context": 200000,
+            "output": 128000
+          },
+          "name": "Opus 4.6"
+        },
+        "claude-opus-4-7": {
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "name": "Opus 4.7"
+        },
+        "claude-opus-4-8": {
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "name": "Opus 4.8"
+        },
+        "claude-sonnet-4-5": {
+          "limit": {
+            "context": 200000,
+            "output": 64000
+          },
+          "name": "Sonnet 4.5"
+        },
+        "claude-sonnet-4-6": {
+          "limit": {
+            "context": 200000,
+            "output": 128000
+          },
+          "name": "Sonnet 4.6"
+        },
+        "claude-sonnet-4-6[1m]": {
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "modelID": "claude-sonnet-4-6",
+          "name": "Sonnet 4.6 (1M context)"
+        },
+        "gemini-2.5-flash": {
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "name": "Gemini 2.5 Flash"
+        },
+        "gemini-2.5-flash-lite": {
+          "limit": {
+            "context": 1000000,
+            "output": 65535
+          },
+          "name": "Gemini 2.5 Flash Lite"
+        },
+        "gemini-2.5-pro": {
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "name": "Gemini 2.5 Pro"
+        },
+        "gemini-3.1-flash-lite": {
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "name": "Gemini 3.1 Flash Lite"
+        },
+        "gemini-3.5-flash": {
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "name": "Gemini 3.5 Flash"
+        },
+        "gemini-3.8-flash": {
+          "limit": {
+            "context": 1000000,
+            "output": 65536
+          },
+          "name": "Gemini 3.8 Flash"
+        },
+        "gpt-4.1": {
+          "limit": {
+            "context": 128000,
+            "output": 32768
+          },
+          "name": "GPT-4.1"
+        },
+        "gpt-4.1-mini": {
+          "limit": {
+            "context": 1047576,
+            "output": 32768
+          },
+          "name": "GPT-4.1 mini"
+        },
+        "gpt-5": {
+          "limit": {
+            "context": 400000,
+            "input": 272000,
+            "output": 128000
+          },
+          "name": "GPT-5",
+          "package": "@opencode/ai/providers/openai-compatible/responses"
+        },
+        "gpt-5-mini": {
+          "limit": {
+            "context": 393216,
+            "input": 265216,
+            "output": 128000
+          },
+          "name": "GPT-5 mini"
+        },
+        "gpt-5.4": {
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          },
+          "name": "GPT-5.4",
+          "package": "@opencode/ai/providers/openai-compatible/responses"
+        },
+        "gpt-5.5": {
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          },
+          "name": "GPT-5.5",
+          "package": "@opencode/ai/providers/openai-compatible/responses"
+        },
+        "gpt-5.6-luna": {
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          },
+          "name": "GPT-5.6 Luna",
+          "package": "@opencode/ai/providers/openai-compatible/responses"
+        },
+        "gpt-5.6-sol": {
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          },
+          "name": "GPT-5.6 Sol",
+          "package": "@opencode/ai/providers/openai-compatible/responses"
+        },
+        "gpt-5.6-terra": {
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          },
+          "name": "GPT-5.6 Terra",
+          "package": "@opencode/ai/providers/openai-compatible/responses"
+        },
+        "gpt-6-astra": {
+          "limit": {
+            "context": 1050000,
+            "input": 872000,
+            "output": 128000
+          },
+          "name": "GPT-6 Astra",
+          "package": "@opencode/ai/providers/openai-compatible/responses"
+        },
+        "gpt-6-luna": {
+          "limit": {
+            "context": 1050000,
+            "input": 872000,
+            "output": 128000
+          },
+          "name": "GPT-6 Luna",
+          "package": "@opencode/ai/providers/openai-compatible/responses"
+        },
+        "gpt-6.1-sol": {
+          "limit": {
+            "context": 1050000,
+            "input": 872000,
+            "output": 128000
+          },
+          "name": "GPT-6.1 Sol",
+          "package": "@opencode/ai/providers/openai-compatible/responses"
+        },
+        "claude-haiku-5-5": {
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "name": "Haiku 5.5"
+        },
+        "claude-opus-5-5": {
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "name": "Opus 5.5"
+        },
+        "claude-sonnet-5-5": {
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "name": "Sonnet 5.5"
+        },
+        "gemini-4-argon": {
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "name": "Gemini 4 Argon"
+        },
+        "gemini-4-carbon": {
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "name": "Gemini 4 Carbon"
+        },
+        "gemini-4-hydrogen": {
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "name": "Gemini 4 Hydrogen"
+        },
+        "gemini-4-neon": {
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "name": "Gemini 4 Neon"
+        },
+        "gpt-6.1-terra": {
+          "limit": {
+            "context": 1050000,
+            "input": 872000,
+            "output": 128000
+          },
+          "name": "GPT-6.1 Terra",
+          "package": "@opencode/ai/providers/openai-compatible/responses"
+        }
+      },
+      "name": "HAI LiteLLM",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "apiKey": "{env:OPENAI_API_KEY}",
+        "baseURL": "http://localhost:6655/litellm/v1"
+      }
+    },
+    "hai-openai": {
+      "canonical": "openai",
+      "models": {
+        "gpt-5": {
+          "limit": {
+            "context": 400000,
+            "input": 272000,
+            "output": 128000
+          }
+        },
+        "gpt-5.4": {
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          }
+        },
+        "gpt-5.5": {
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          }
+        },
+        "gpt-5.6-luna": {
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          }
+        },
+        "gpt-5.6-sol": {
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          }
+        },
+        "gpt-5.6-terra": {
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          }
+        },
+        "gpt-6-astra": {
+          "limit": {
+            "context": 1050000,
+            "input": 872000,
+            "output": 128000
+          }
+        },
+        "gpt-6-luna": {
+          "limit": {
+            "context": 1050000,
+            "input": 872000,
+            "output": 128000
+          }
+        },
+        "gpt-6.1-sol": {
+          "limit": {
+            "context": 1050000,
+            "input": 872000,
+            "output": 128000
+          }
+        },
+        "gpt-6.1-terra": {
+          "limit": {
+            "context": 1050000,
+            "input": 872000,
+            "output": 128000
+          }
+        }
+      },
+      "name": "HAI OpenAI",
+      "settings": {
+        "apiKey": "{env:OPENAI_API_KEY}",
+        "baseURL": "http://localhost:6655/openai/v1",
+        "transport": "http"
+      }
+    }
+  },
+  "permissions": [
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    }
+  ],
+  "experimental": {
+    "todo": true,
+    "policies": [
+      {
+        "action": "provider.use",
+        "effect": "deny",
+        "resource": "*"
+      },
+      {
+        "action": "provider.use",
+        "effect": "allow",
+        "resource": "hai-anthropic"
+      },
+      {
+        "action": "provider.use",
+        "effect": "allow",
+        "resource": "hai-openai"
+      },
+      {
+        "action": "provider.use",
+        "effect": "allow",
+        "resource": "hai-google"
+      },
+      {
+        "action": "provider.use",
+        "effect": "allow",
+        "resource": "hai-litellm"
+      },
+      {
+        "action": "provider.use",
+        "effect": "allow",
+        "resource": "github-copilot"
+      }
+    ]
+  },
+  "websearch": false,
+  "plugins": [
+    "@dietrichgebert/ponytail",
+    "github:ayghri/i-have-adhd"
+  ]
+}
